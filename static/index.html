@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Food Menu</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Daily Food Menu</h1>
+    <p>Home-cooked meals, recipes, and a well-stocked pantry.</p>
+    <nav><a href="#meals">Meals</a><a href="#pantry">Pantry</a><a href="#family">Family</a></nav>
+  </header>
+  <main>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section id="meals">
+      <h2>Meals &amp; recipes</h2>
+      <div id="dishes" class="cards"></div>
+      <details>
+        <summary>Add a dish</summary>
+        <form id="dish-form">
+          <label>Name <input name="name" required maxlength="200"></label>
+          <fieldset><legend>Meal slots</legend>
+            <label><input type="checkbox" name="meal_slots" value="BF"> Breakfast</label>
+            <label><input type="checkbox" name="meal_slots" value="LUNCH"> Lunch</label>
+            <label><input type="checkbox" name="meal_slots" value="DINNER"> Dinner</label>
+            <label><input type="checkbox" name="meal_slots" value="MID_DAY_SNACK"> Mid-day snack</label>
+          </fieldset>
+          <label>Diet <select name="diet_type"><option value="REGULAR">Regular</option><option value="HEALTH_CONSCIOUS">Health conscious</option></select></label>
+          <label>Tags (comma-separated) <input name="tags" placeholder="HIGH_PROTEIN, PANEER"></label>
+          <label>Base servings <input name="base_servings" type="number" min="0.01" step="any" value="1" required></label>
+          <button>Add dish</button>
+        </form>
+      </details>
+      <details>
+        <summary>Add an ingredient to a recipe</summary>
+        <form id="recipe-form">
+          <label>Dish <select name="dish_id" required></select></label>
+          <label>Ingredient <select name="ingredient_id" required></select></label>
+          <label>Quantity per serving (ingredient unit) <input name="quantity_per_serving" type="number" min="0.01" step="any" required></label>
+          <label>Age scaling factor (optional) <input name="age_scaling_factor" type="number" min="0.01" step="any"></label>
+          <button>Add to recipe</button>
+        </form>
+      </details>
+    </section>
+    <section id="pantry">
+      <h2>Pantry</h2>
+      <p>Update stock as you use or replenish ingredients. A pending item is created when stock reaches the reorder threshold.</p>
+      <div id="ingredients" class="cards"></div>
+      <details>
+        <summary>Add an ingredient</summary>
+        <form id="ingredient-form">
+          <label>Name <input name="name" required maxlength="200"></label>
+          <label>Unit <input name="unit" placeholder="g, ml, pcs" required maxlength="200"></label>
+          <label>Initial quantity <input name="initial_quantity" type="number" min="0.01" step="any" required></label>
+          <label>Available quantity <input name="available_quantity" type="number" min="0" step="any" required></label>
+          <label>Reorder threshold ratio <input name="reorder_threshold_ratio" type="number" min="0" max="1" step="any" value="0.15" required></label>
+          <button>Add ingredient</button>
+        </form>
+      </details>
+      <h3>Replenishment list</h3>
+      <p>Mark an item added when it has been added to your shopping list.</p>
+      <div id="replenishments"></div>
+    </section>
+    <section id="family">
+      <h2>Family</h2>
+      <div id="members" class="cards"></div>
+      <details>
+        <summary>Add a family member</summary>
+        <form id="family-form">
+          <label>Name <input name="name" required maxlength="200"></label>
+          <label>Age <input name="age" type="number" min="0" max="130" step="1" required></label>
+          <label>Portion multiplier (optional) <input name="portion_multiplier" type="number" min="0.01" step="any" placeholder="Calculated by age"></label>
+          <button>Add member</button>
+        </form>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
