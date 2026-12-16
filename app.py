@@ -146,6 +146,16 @@ def update(db, resource, item_id, data):
 
 
 class Handler(BaseHTTPRequestHandler):
+    def valid_host(self):
+        port = self.server.server_port
+        allowed = {f"127.0.0.1:{port}", f"localhost:{port}"}
+        if port == 80:
+            allowed.update(("127.0.0.1", "localhost"))
+        if self.headers.get("Host", "").lower() not in allowed:
+            self.respond(403, {"error": "Invalid host"})
+            return False
+        return True
+
     def respond(self, status, body, content_type="application/json; charset=utf-8"):
         if isinstance(body, (dict, list)):
             body = json.dumps(body, allow_nan=False).encode()
@@ -157,6 +167,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if not self.valid_host():
+            return
         path = urlsplit(self.path).path
         if path == "/api/state":
             with connect() as db:
@@ -172,6 +184,8 @@ class Handler(BaseHTTPRequestHandler):
         self.respond(200, (ROOT / "static" / name).read_bytes(), content_type)
 
     def mutate(self, method):
+        if not self.valid_host():
+            return
         try:
             if self.headers.get_content_type() != "application/json":
                 raise ValueError("Content-Type must be application/json")

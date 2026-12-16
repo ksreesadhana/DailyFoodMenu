@@ -26,3 +26,5 @@ Family portion multipliers default to 0.6 for children under 13, 1.2 for teens,
 1.0 for adults and 0.8 for seniors aged 65 or older; they can be overridden
 when adding a member. Recipe quantities are per serving, and an optional age
 scaling factor can be recorded for an ingredient.
+
+Run the focused tests with `python3 -m unittest -v`.
